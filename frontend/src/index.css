@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Futuristic Light */
+  --bg: #F0F4F8;
+  --text-main: #1E293B;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --border-color: rgba(255, 255, 255, 0.5);
+  --shadow-color: rgba(0, 0, 0, 0.05);
+  --primary: #3B82F6;
+  --backdrop: blur(12px);
+
+  /* Gradients */
+  --grad-blue: linear-gradient(135deg, #60A5FA, #3B82F6);
+  --grad-green: linear-gradient(135deg, #4ADE80, #22C55E);
+  --grad-pink: linear-gradient(135deg, #F472B6, #EC4899);
+  --grad-yellow: linear-gradient(135deg, #FACC15, #EAB308);
+  --grad-orange: linear-gradient(135deg, #FB923C, #F97316);
+  --grad-purple: linear-gradient(135deg, #A78BFA, #8B5CF6);
+}
+
+[data-theme="dark"] {
+  /* Cyberpunk Dark */
+  --bg: #030712;
+  --text-main: #F8FAFC;
+  --card-bg: rgba(17, 24, 39, 0.6);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --primary: #3B82F6;
+  --backdrop: blur(12px);
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  /* Cleaner, more futuristic font */
+  background: var(--bg);
+  /* Mesh Gradient Background */
+  background-image:
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* Header Controls */
+.header-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-bottom: 2rem;
+}
+
+.btn-icon {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: var(--backdrop);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 44px;
+  height: 44px;
+}
+
+.btn-icon:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px var(--primary);
+  border-color: var(--primary);
+}
+
+/* Typography */
+h1 {
+  font-weight: 700;
+  font-size: 3.5rem;
+  margin-bottom: 3rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(to right, #60A5FA, #A78BFA, #F472B6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.2));
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: var(--backdrop);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Vibrant Glow on Hover */
+.card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Specific Glows based on classes */
+.card-blue:hover {
+  box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.4);
+  border-color: #60A5FA;
+}
+
+.card-green:hover {
+  box-shadow: 0 15px 30px -5px rgba(34, 197, 94, 0.4);
+  border-color: #4ADE80;
+}
+
+.card-pink:hover {
+  box-shadow: 0 15px 30px -5px rgba(236, 72, 153, 0.4);
+  border-color: #F472B6;
+}
+
+.card-yellow:hover {
+  box-shadow: 0 15px 30px -5px rgba(234, 179, 8, 0.4);
+  border-color: #FACC15;
+}
+
+.card-orange:hover {
+  box-shadow: 0 15px 30px -5px rgba(249, 115, 22, 0.4);
+  border-color: #FB923C;
+}
+
+.card-purple:hover {
+  box-shadow: 0 15px 30px -5px rgba(139, 92, 246, 0.4);
+  border-color: #A78BFA;
+}
+
+/* Inputs */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+  opacity: 0.8;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  /* Very subtle fill */
+  color: var(--text-main);
+  box-sizing: border-box;
+  transition: all 0.2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+}
+
+/* Fix for options in Glassmorphism */
+option {
+  background-color: var(--bg);
+  /* Solid background for options */
+  color: var(--text-main);
+  padding: 10px;
+}
+
+input:focus,
+select:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+/* 2-Column Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* FORCED 2 COLUMNS */
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    /* Stack on mobile */
+  }
+}
+
+/* Button */
+.btn-primary {
+  width: 100%;
+  padding: 1.5rem;
+  background: var(--text-main);
+  color: var(--bg);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  z-index: 1;
+}
+
+/* Cool gradient background for button */
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, #3B82F6, #8B5CF6, #EC4899);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+  color: white;
+}
+
+/* Result Box */
+.result-box {
+  margin-top: 3rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  padding: 3rem;
+  border-radius: 30px;
+  background: var(--card-bg);
+  backdrop-filter: var(--backdrop);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.result-box.success {
+  border: 2px solid #3B82F6;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+}
+
+.price-display {
+  font-size: 5rem;
+  font-weight: 800;
+  margin: 1rem 0;
+  line-height: 1;
+  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 10px rgba(59, 130, 246, 0.3));
+}
+
+/* Color accents for Cards (Border Left or Top) */
+.card-blue {
+  border-left: 5px solid #60A5FA;
+}
+
+.card-green {
+  border-left: 5px solid #4ADE80;
+}
+
+.card-pink {
+  border-left: 5px solid #F472B6;
+}
+
+.card-yellow {
+  border-left: 5px solid #FACC15;
+}
+
+.card-orange {
+  border-left: 5px solid #FB923C;
+}
+
+
+.card-purple {
+  border-left: 5px solid #A78BFA;
+}
+
+.card-cyan {
+  border-left: 5px solid #22d3ee;
+}
+
+.card-cyan:hover {
+  box-shadow: 0 15px 30px -5px rgba(34, 211, 238, 0.4);
+  border-color: #22d3ee;
+}
+
+/* Similar Listings */
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.similar-card {
+  text-decoration: none;
+  color: var(--text-main);
+  background: var(--card-bg);
+  backdrop-filter: var(--backdrop);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.similar-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.similar-header {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--primary);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.similar-body {
+  padding: 1.25rem;
+}
+
+.similar-body h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.similar-price {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0.5rem 0 0 0;
+  color: var(--primary);
+}
+
+.loader {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
